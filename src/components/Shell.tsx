@@ -52,7 +52,11 @@ export function Header() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {open ? (
+            <X size={24} strokeWidth={2.5} aria-hidden="true" />
+          ) : (
+            <Menu size={24} strokeWidth={2.5} aria-hidden="true" />
+          )}
         </button>
       </div>
       <div className="aso" aria-hidden="true" />
