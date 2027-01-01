@@ -190,8 +190,8 @@ export const MORE_FEATURES: Feature[] = [
   },
   {
     icon: Smartphone,
-    title: 'No app store',
-    text: 'Runs in any browser and installs to your home screen.',
+    title: 'Install it like an app',
+    text: 'Add it to your phone or computer, with no app store needed. Or just use your browser.',
   },
 ];
 
@@ -368,7 +368,11 @@ export const ROLES: (Feature & { role: string })[] = [
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'What is Hi-Story?',
-    a: 'A web app for learning Nigerian history, people, culture and heritage places through short stories, quests, quizzes and Toyse, an AI guide that answers from reviewed sources. It works in your browser and can be installed on your phone like an app.',
+    a: 'An app for learning Nigerian history, people, culture and heritage places through short stories, quests, quizzes and Toyse, an AI guide that answers from reviewed sources. Use it in your browser, or install it on your phone or computer.',
+  },
+  {
+    q: 'Can I install it on my phone?',
+    a: 'Yes. Hi-Story is a progressive web app (PWA). You open it in your browser and add it to your home screen, with no app store needed. It then opens from its own icon like any other app, and stories you save can be read without internet. You can install it on a computer too.',
   },
   {
     q: 'When does it open?',
