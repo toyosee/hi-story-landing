@@ -1,0 +1,423 @@
+body {
+  background: #173a5a;
+}
+.soon {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(160deg, var(--forest) 0%, #0f4f58 42%, var(--indigo) 100%);
+}
+.soon-sky {
+  position: absolute;
+  inset: -230px;
+  z-index: -1;
+  opacity: 0.2;
+  background: url('/patterns/motifs-on-dark.svg') 0 0 / 230px;
+  animation: drift 50s linear infinite;
+}
+@keyframes drift {
+  to {
+    transform: translate(230px, 230px);
+  }
+}
+.soon-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+}
+.soon .wordmark span {
+  color: var(--gold);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.soon-grid {
+  flex: 1;
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  padding-bottom: 36px;
+}
+
+/* Toyse on stage */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 56px;
+}
+.toyse {
+  position: relative;
+  width: min(74vw, 300px);
+  aspect-ratio: 840 / 804;
+}
+.rays {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(226 169 59 / 30%) 0 9deg, transparent 9deg 24deg);
+  mask-image: radial-gradient(circle, #000 42%, transparent 70%);
+  animation: spin 60s linear infinite;
+}
+.ring {
+  position: absolute;
+  inset: 4% 11% auto;
+  width: 78%;
+  max-width: none;
+  animation: spin 24s linear infinite reverse;
+}
+.ring circle {
+  fill: none;
+  stroke-width: 9;
+  stroke: var(--gold);
+}
+.ring circle:nth-child(2) {
+  stroke: var(--laterite);
+  stroke-dasharray: 26 33.7;
+}
+.ring circle:nth-child(3) {
+  stroke: #fff;
+  stroke-dasharray: 4 55.7;
+  stroke-dashoffset: -35;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.figure {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: land 0.7s var(--pop);
+}
+.figure img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  transform-origin: 50% 100%;
+  animation: sway 5s ease-in-out infinite;
+}
+/* The stage he stands on, edged with woven cloth. */
+.floor {
+  position: absolute;
+  inset: auto -6% -7%;
+  height: 11%;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--forest) 0 18px,
+        var(--gold) 18px 24px,
+        var(--indigo) 24px 42px,
+        var(--paper) 42px 45px,
+        var(--laterite) 45px 63px,
+        var(--gold) 63px 69px
+      )
+      0 100% / 100% 12px no-repeat,
+    #7a3320;
+}
+@keyframes land {
+  from {
+    transform: scale(1.06, 0.9);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg) scale(1.012);
+  }
+}
+.hello {
+  position: absolute;
+  right: -9%;
+  top: 2%;
+  padding: 9px 15px;
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  animation: pop 0.5s 0.3s var(--pop) backwards;
+}
+.hello b {
+  font: 800 20px/1.2 var(--head);
+  color: var(--forest);
+}
+.hello span {
+  color: var(--muted);
+}
+.drum {
+  position: absolute;
+  left: -5%;
+  bottom: -16%;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+.drum svg {
+  width: 66px;
+  rotate: -12deg;
+  overflow: visible;
+  animation: hop 2.6s ease-in-out infinite;
+}
+.drum .hit {
+  animation: hit 0.5s var(--pop);
+}
+.drum span {
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.wave {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: wave 1.3s ease-out infinite;
+}
+.wave + .wave {
+  animation-delay: 0.2s;
+}
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes hit {
+  from {
+    transform: scale(1.3, 0.75);
+  }
+}
+.floaters svg {
+  position: absolute;
+  width: 42px;
+  color: #f6d68e;
+  animation: float 6s ease-in-out infinite;
+}
+.floaters svg:nth-child(1) {
+  left: 3%;
+  top: 8%;
+}
+.floaters svg:nth-child(2) {
+  right: 2%;
+  bottom: 16%;
+  color: #ffb39a;
+  animation-delay: -1.5s;
+}
+.floaters svg:nth-child(3) {
+  right: 12%;
+  bottom: -2%;
+  width: 34px;
+  color: #9be0c2;
+  animation-delay: -3s;
+}
+.floaters svg:nth-child(4) {
+  left: 0;
+  top: 46%;
+  width: 30px;
+  color: #c3cdf7;
+  animation-delay: -4s;
+}
+.floaters svg:nth-child(5) {
+  display: none;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-16px) rotate(14deg);
+  }
+}
+
+/* Words and chat */
+.soon-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.soon h1 {
+  font-size: clamp(31px, 8vw, 50px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.chat {
+  overflow: hidden;
+  border-radius: 24px;
+  background: rgb(247 244 238 / 96%);
+  color: var(--ink);
+}
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 348px;
+  padding: 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.feed .pop,
+.feed > .dots {
+  flex: none;
+  animation: pop 0.4s var(--pop);
+}
+/* Opening lines: dots first, then the bubble. CSS only, so they also play without JavaScript. */
+.say {
+  position: relative;
+  flex: none;
+}
+.say .bub {
+  animation: pop 0.45s var(--pop) backwards;
+}
+.say .dots {
+  position: absolute;
+  opacity: 0;
+  animation: typing 0.9s backwards;
+}
+.say:nth-child(1) .dots {
+  animation-delay: 0.4s;
+}
+.say:nth-child(1) .bub {
+  animation-delay: 1.3s;
+}
+.say:nth-child(2) .dots {
+  animation-delay: 2.1s;
+}
+.say:nth-child(2) .bub {
+  animation-delay: 3s;
+}
+.say:nth-child(3) .dots {
+  animation-delay: 4.3s;
+}
+.say:nth-child(3) .bub {
+  animation-delay: 5.2s;
+}
+@keyframes typing {
+  1%,
+  98% {
+    opacity: 1;
+  }
+}
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  width: fit-content;
+  padding: 15px 16px;
+  border-radius: 5px 18px 18px;
+  background: #fff;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--forest);
+  animation: bounce 0.9s ease-in-out infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes bounce {
+  40% {
+    transform: translateY(-5px);
+  }
+}
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 72px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.asks button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1.5px solid var(--forest);
+  border-radius: 22px;
+  background: none;
+  color: var(--forest-dark);
+  font-size: 15px;
+  font-weight: 600;
+}
+.asks button:hover:not(:disabled) {
+  background: var(--forest);
+  color: #fff;
+}
+.asks button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.soon .fine {
+  color: #d8e4ee;
+}
+
+@media (min-width: 940px) {
+  .feed {
+    height: 292px;
+  }
+  .soon-grid {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .toyse {
+    width: 480px;
+  }
+  .hello {
+    right: -4%;
+    top: 6%;
+  }
+  .hello b {
+    font-size: 26px;
+  }
+  .drum {
+    left: -2%;
+    bottom: -15%;
+  }
+  .drum svg {
+    width: 104px;
+  }
+  .floaters svg {
+    width: 54px;
+  }
+  .floaters svg:nth-child(5) {
+    display: block;
+    right: 4%;
+    top: 30%;
+    animation-delay: -2s;
+  }
+}
