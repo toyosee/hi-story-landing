@@ -1,0 +1,1 @@
+Temporary file: checks that Netlify publishes main only.
