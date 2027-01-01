@@ -16,5 +16,12 @@
   </head>
   <body>
     <div id="root"><!--app--></div>
+    <!-- Netlify scans this copy at deploy time to accept sign-ups. Keep the field names in step
+         with src/components/JoinForm.tsx. Visitors never see it. -->
+    <form name="launch-list" method="post" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="email" name="email" />
+      <input type="checkbox" name="consent" value="yes" />
+      <input name="website" />
+    </form>
   </body>
 </html>

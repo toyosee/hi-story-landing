@@ -1,6 +1,6 @@
 import { ArrowRight, Mail, Menu, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { CONTACT_EMAIL, GUIDE_PDF, JOIN_URL, LAUNCH, OWNER } from '../content';
+import { CONTACT_EMAIL, GUIDE_PDF, JOIN_URL, LAUNCH, OWNER, PRIVACY_URL } from '../content';
 import { Logo, Wordmark } from './brand';
 
 const NAV = [
@@ -60,6 +60,18 @@ export function Header() {
   );
 }
 
+export function Copyright() {
+  return (
+    <span>
+      © 2027{' '}
+      <a href={OWNER.url} rel="noopener">
+        {OWNER.name}
+      </a>
+      . All rights reserved.
+    </span>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="foot">
@@ -81,6 +93,7 @@ export function Footer() {
           <a href={GUIDE_PDF} download>
             Meet Hi-Story (PDF)
           </a>
+          <a href={PRIVACY_URL}>Privacy</a>
         </nav>
         <a className="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>
           <Mail size={18} aria-hidden="true" />
@@ -88,13 +101,7 @@ export function Footer() {
         </a>
       </div>
       <div className="wrap foot-legal">
-        <span>
-          © 2027{' '}
-          <a href={OWNER.url} rel="noopener">
-            {OWNER.name}
-          </a>
-          . All rights reserved.
-        </span>
+        <Copyright />
         <span>Hi-Story is independent and is not run or endorsed by any government.</span>
       </div>
     </footer>

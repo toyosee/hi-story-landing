@@ -2,13 +2,15 @@
 
 The public site for [Hi-Story](https://github.com/toyosee/hi-story): what it is, what is planned, and how to take part, while the app itself is being finished for later in 2027.
 
-It stands alone. There is no backend, database, form, cookie or tracker, and nothing here calls the app.
+It stands alone. There is no backend, database, cookie or tracker, and nothing here calls the app. The one form, the launch list, is handled by Netlify Forms.
 
-| Page           | What it is                                                                                                  |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `/`            | Features, screens, quotations from the source books, earning, roles, the Meet Hi-Story download and the FAQ |
-| `/coming-soon` | Where every **Join Hi-Story** button goes: Toyse, a talking drum you can play and a short scripted chat     |
-| `404`          | Page not found                                                                                              |
+| Page           | What it is                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/`            | Features, screens, quotations from the source books, earning, roles, the Meet Hi-Story download and the FAQ              |
+| `/coming-soon` | Where every **Join Hi-Story** button goes: Toyse, the launch list, a talking drum you can play and a short scripted chat |
+| `/privacy`     | What the launch list collects, and how to be removed                                                                     |
+| `/thank-you`   | Shown after joining when a browser has no JavaScript                                                                     |
+| `404`          | Page not found                                                                                                           |
 
 ## Run it
 
@@ -27,6 +29,19 @@ npm run preview   # look at the finished site
 1. In Netlify, choose **Add new project > Import an existing project** and pick this repository.
 2. Leave the build settings alone. They come from `netlify.toml`.
 3. Deploy. Link previews, the sitemap and canonical addresses use the site's main address by themselves, so deploy again after you add your own domain.
+
+### Turn on the launch list (once)
+
+1. In Netlify, open the project, go to **Forms** and select **Enable form detection**.
+2. Deploy again (**Deploys > Trigger deploy**), so that Netlify finds the `launch-list` form.
+3. Go to **Forms > Submission notifications**, add an **email notification** for `launch-list` and enter the address that should receive sign-ups. If the address is not a member of the Netlify team, its owner gets one email and must select **Confirm**. Keep the address in Netlify only, never in this public repository.
+4. Join the list yourself on the live site, and check that the entry appears under **Forms** and in the inbox.
+
+Sign-ups are personal data. Turn on two-factor sign-in for the Netlify account and that inbox. The privacy notice promises deletion on request and within 12 months: delete the entry in Netlify **and** its notification email.
+
+Netlify filters spam, and a hidden trap field catches simple bots. Check the spam list under **Forms** now and then, in case a real person lands there.
+
+### Deploys
 
 Each production deploy uses some of the free monthly allowance, so merge changes in batches.
 

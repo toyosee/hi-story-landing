@@ -2,7 +2,9 @@ import { ArrowLeft, Check, Download, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import toyse from '../assets/toyse-stage.webp';
 import { DrumShape, Logo, Motif, Wordmark } from '../components/brand';
-import { GREETINGS, GUIDE_PDF, LAUNCH } from '../content';
+import { JoinForm } from '../components/JoinForm';
+import { Copyright } from '../components/Shell';
+import { GREETINGS, GUIDE_PDF, LAUNCH, PRIVACY_URL } from '../content';
 import { playDrum } from '../drum';
 
 /** Scripted lines, not live AI. The page says so, because Toyse's promise is honesty. */
@@ -94,6 +96,9 @@ export function ComingSoon() {
     }, 1100);
   };
 
+  const joined = () =>
+    setLog((l) => [...l, { me: false, text: 'You are on the list! I will keep a seat for you.' }]);
+
   const left = TOPICS.filter((t) => !asked.includes(t.q));
   const g = GREETINGS[hello] ?? GREETINGS[0];
 
@@ -161,8 +166,11 @@ export function ComingSoon() {
           </div>
         </div>
 
+        <h1>Coming soon. Toyse is setting the stage.</h1>
+
+        <JoinForm onJoined={joined} />
+
         <div className="soon-side">
-          <h1>Coming soon. Toyse is setting the stage.</h1>
           <section className="chat" aria-label="Chat with Toyse">
             <div className="feed" ref={feed} tabIndex={0} role="log" aria-label="Messages">
               {OPENING.map((t) => (
@@ -209,7 +217,13 @@ export function ComingSoon() {
           </div>
         </div>
       </main>
-      <div className="aso" aria-hidden="true" />
+      <footer>
+        <div className="aso" aria-hidden="true" />
+        <p className="wrap soon-foot">
+          <Copyright />
+          <a href={PRIVACY_URL}>Privacy</a>
+        </p>
+      </footer>
     </div>
   );
 }
