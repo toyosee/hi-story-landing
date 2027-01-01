@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-/** Three plain HTML pages. scripts/prerender.mjs fills each one with its finished markup. */
+/** Plain HTML pages. scripts/prerender.mjs fills each one with its finished markup. */
 export default defineConfig(({ isSsrBuild }) => ({
   appType: 'mpa',
   plugins: [react()],
@@ -13,6 +13,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     manifest: !isSsrBuild,
     rolldownOptions: isSsrBuild
       ? undefined
-      : { input: ['index.html', 'coming-soon.html', '404.html'] },
+      : { input: ['index.html', 'coming-soon.html', 'privacy.html', 'thank-you.html', '404.html'] },
   },
 }));

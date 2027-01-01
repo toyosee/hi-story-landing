@@ -40,6 +40,7 @@ import visit from './assets/visit.webp';
  */
 
 export const JOIN_URL = '/coming-soon';
+export const PRIVACY_URL = '/privacy';
 export const LAUNCH = 'later in 2027';
 export const GUIDE_PDF = '/guides/Hi-Story-Introduction.pdf';
 export const CONTACT_EMAIL = 'thebarterverse@gmail.com';
@@ -371,7 +372,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'When does it open?',
-    a: 'Later in 2027. We are not giving a date until we are sure of it. Select Join Hi-Story on this site to see where things are.',
+    a: 'Later in 2027. We are not giving a date until we are sure of it. Select Join Hi-Story to leave your email address, and we will write to you when the doors open.',
   },
   {
     q: 'Will it be free?',
@@ -415,6 +416,6 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Does this website track me?',
-    a: 'No. This site sets no cookies, has no forms and uses no analytics. Our hosting provider keeps ordinary server logs to run and protect the service.',
+    a: 'No. This site sets no cookies and uses no analytics. The only thing we ask for is your email address, and only if you join the launch list. The privacy notice at the foot of the page explains how it is handled.',
   },
 ];
