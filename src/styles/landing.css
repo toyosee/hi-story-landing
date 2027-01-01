@@ -32,12 +32,15 @@
 }
 .menu {
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 0;
+  padding: 0;
+  border: 1.5px solid var(--forest);
   border-radius: 12px;
-  background: var(--sand);
+  background: #fff;
+  color: var(--forest-dark);
 }
 .nav {
   display: none;
@@ -732,7 +735,20 @@
   font-size: 14px;
 }
 
-@media (max-width: 359px) {
+/* Logo, Join and menu have to share one row, down to the narrowest phones. */
+@media (max-width: 479px) {
+  .top-row {
+    gap: 8px;
+  }
+  .top .btn {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .top .btn svg {
+    display: none;
+  }
+}
+@media (max-width: 351px) {
   .top .wordmark {
     display: none;
   }
