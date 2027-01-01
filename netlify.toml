@@ -1,0 +1,43 @@
+# Netlify reads everything it needs from this file: connect the repository and deploy.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Built files carry a content hash in their names, so browsers can keep them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/patterns/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Likely guesses from people who know the app's own addresses.
+[[redirects]]
+  from = "/join"
+  to = "/coming-soon"
+  status = 302
+[[redirects]]
+  from = "/signup"
+  to = "/coming-soon"
+  status = 302
+[[redirects]]
+  from = "/login"
+  to = "/coming-soon"
+  status = 302

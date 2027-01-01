@@ -1,0 +1,260 @@
+/* Colours and type come from the Hi-Story app (apps/web/src/tokens.css). */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+/* Sized like Inter, so text does not jump when the real font arrives. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --forest: #0b6e4f;
+  --forest-dark: #08523b;
+  --indigo: #26346e;
+  --gold: #e2a93b;
+  --gold-tint: #fbefd6;
+  --laterite: #a8432a;
+  --paper: #f7f4ee;
+  --sand: #efe9dc;
+  --line: #ddd6c7;
+  --ink: #1a221f;
+  --muted: #4a5651;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: Inter, 'Inter Fallback', system-ui, sans-serif;
+  --pop: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@view-transition {
+  navigation: auto;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+svg {
+  flex: none;
+}
+a {
+  color: var(--forest);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.nb {
+  white-space: nowrap;
+}
+.wordmark {
+  white-space: nowrap;
+  font: 800 22px/1 var(--head);
+}
+.wordmark span {
+  color: var(--forest);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn-gold:hover {
+  background: #efbd57;
+}
+.btn-forest {
+  background: var(--forest);
+  color: #fff;
+}
+.btn-forest:hover {
+  background: var(--forest-dark);
+}
+.btn-line {
+  border-color: currentColor;
+  background: none;
+  color: inherit;
+}
+.btn-line:hover {
+  background: rgb(255 255 255 / 12%);
+}
+/* Woven strip, after aso-oke cloth. */
+.aso {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--forest) 0 18px,
+    var(--gold) 18px 24px,
+    var(--indigo) 24px 42px,
+    var(--paper) 42px 45px,
+    var(--laterite) 45px 63px,
+    var(--gold) 63px 69px
+  );
+}
+.fine {
+  font-size: 14px;
+  color: var(--muted);
+}
+.bub {
+  width: fit-content;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 5px 18px 18px;
+  background: #fff;
+  color: var(--ink);
+}
+.bub.me {
+  margin-left: auto;
+  border-radius: 18px 5px 18px 18px;
+  background: var(--forest);
+  color: #fff;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+}
+
+/* Page not found */
+.lost {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(150deg, var(--forest), var(--indigo));
+}
+.lost svg {
+  width: 88px;
+  color: var(--gold);
+}
+.lost h1 {
+  font-size: clamp(30px, 6vw, 48px);
+}
+.lost .row {
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
